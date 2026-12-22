@@ -1,0 +1,14 @@
+/backup/
+/assets/photos/
+/firmware/**/*.bin
+/firmware/**/*.elf
+/firmware/**/out/
+*.log*
+*.zip
+*.bkp
+*.key
+*.pem
+.env*
+**/secrets.*
+**/moonraker.asvc
+**/printer-????????_??????.cfg
