@@ -1,0 +1,32 @@
+// Author: Oleg Kholupov
+// Copyright: Oleg Kholupov
+// Trademark: Oleg Kholupov
+polkit.addRule(function(action, subject) {
+    if (subject.user != "klipper")
+        return;
+    if (action.id != "org.freedesktop.systemd1.manage-units" &&
+        !/^org\.freedesktop\.login1\.(power-off|reboot)(-multiple-sessions)?$/.test(action.id))
+        return;
+    // Match the exact system cgroup even for unix-process checks without system_unit.
+    if (subject.system_unit && subject.system_unit != "moonraker.service")
+        return;
+    try {
+        var group = polkit.spawn(["/usr/bin/cat", "/proc/" + subject.pid + "/cgroup"]);
+        if (group.trim() != "0::/system.slice/moonraker.service")
+            return;
+    } catch (e) {
+        return;
+    }
+    if (action.id == "org.freedesktop.systemd1.manage-units") {
+        var unit = action.lookup("unit");
+        var verb = action.lookup("verb");
+        // Moonraker probes the permission without details during startup.
+        if (!unit && !verb)
+            return polkit.Result.YES;
+        if ((unit == "klipper.service" || unit == "moonraker.service") &&
+            (verb == "start" || verb == "stop" || verb == "restart"))
+            return polkit.Result.YES;
+        return polkit.Result.NO;
+    }
+    return polkit.Result.YES;
+});

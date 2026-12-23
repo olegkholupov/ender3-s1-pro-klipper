@@ -1,0 +1,1 @@
+{"name":"Logitech C270","enabled":true,"service":"mjpegstreamer","stream_url":"/webcam/?action=stream","snapshot_url":"/webcam/?action=snapshot","target_fps":15,"target_fps_idle":5,"aspect_ratio":"16:9","location":"printer","flip_horizontal":false,"flip_vertical":false,"rotation":0}

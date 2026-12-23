@@ -1,0 +1,20 @@
+[Unit]
+Description=Crowsnest for Ender-3 S1 Pro
+After=network.target
+StartLimitIntervalSec=180
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=klipper
+SupplementaryGroups=video
+WorkingDirectory=/home/klipper/crowsnest
+ExecStart=/usr/bin/python3 -B -m crowsnest -c /home/klipper/printer_data/config/crowsnest.conf -l /home/klipper/printer_data/logs/crowsnest.log -s 5
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

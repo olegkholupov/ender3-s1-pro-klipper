@@ -1,0 +1,9 @@
+/scripts/build-s1pro-msys.sh text eol=lf
+/deploy/stage3/* text eol=lf
+/klipper/**/*.cfg text eol=lf
+/scripts/check-stage5.sh text eol=lf
+/scripts/check-stage6.sh text eol=lf
+/scripts/check-stage5.py text eol=lf
+/scripts/build-s1pro-opi.sh text eol=lf
+
+/tests/s1_dry_run.gcode text eol=lf

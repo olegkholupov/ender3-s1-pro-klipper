@@ -1,0 +1,13 @@
+[Unit]
+Description=API Server for Klipper SV1
+After=network.target klipper.service
+
+[Service]
+User=klipper
+EnvironmentFile=/home/klipper/printer_data/systemd/moonraker.env
+ExecStart=/home/klipper/moonraker-env/bin/python $MOONRAKER_ARGS
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,13 @@
+[Unit]
+Description=Klipper host
+After=network.target
+
+[Service]
+User=klipper
+WorkingDirectory=/home/klipper
+ExecStart=/home/klipper/klippy-env/bin/python /home/klipper/klipper/klippy/klippy.py /home/klipper/printer_data/config/printer.cfg -l /home/klipper/printer_data/logs/klippy.log -I /home/klipper/printer_data/comms/klippy.serial -a /home/klipper/printer_data/comms/klippy.sock
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
