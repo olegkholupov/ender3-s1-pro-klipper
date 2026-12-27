@@ -9,10 +9,12 @@ import sqlite3
 from contextlib import closing
 
 NAME = "Monitor104Cold.gcode"
+PHONE = "Monitor104Phone.gcode"
 
 
-def inspect(db):
-    runs = db.execute("SELECT run_id,state,raw_status FROM runs WHERE filename=?", (NAME,)).fetchall()
+def inspect(db, name=NAME, after=0):
+    runs = db.execute("SELECT run_id,state,raw_status FROM runs WHERE filename=? AND run_id>?",
+                      (name, after)).fetchall()
     if len(runs) != 1:
         return {"runs": len(runs), "pass": False}
     run, state, history = runs[0]
@@ -39,9 +41,15 @@ def inspect(db):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--db", type=Path, default=Path("/var/lib/s1-monitor/monitor.sqlite3"))
+    parser.add_argument("--phone", action="store_true", help="Check Monitor104Phone.gcode only")
+    parser.add_argument("--after-run", type=int, help="Exclusive run ID before the test")
     args = parser.parse_args()
+    if args.phone and args.after_run is None:
+        parser.error("--phone requires --after-run")
+    if args.after_run is not None and args.after_run < 0:
+        parser.error("negative run ID")
     with closing(sqlite3.connect(args.db.resolve().as_uri()+"?mode=ro", uri=True)) as db:
         db.execute("BEGIN")
-        result = inspect(db)
+        result = inspect(db, PHONE if args.phone else NAME, args.after_run or 0)
     print(json.dumps(result))
     raise SystemExit(0 if result["pass"] else 1)
