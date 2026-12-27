@@ -15,3 +15,4 @@
 /orca/**/raw.gcode.txt -text -diff
 /orca/d11/pinecil-r04/**/MESH_SELECT.txt -text whitespace=cr-at-eol
 /scripts/Park9Cold20.gcode -text whitespace=cr-at-eol
+/tests/Monitor104Cold.gcode text eol=lf
