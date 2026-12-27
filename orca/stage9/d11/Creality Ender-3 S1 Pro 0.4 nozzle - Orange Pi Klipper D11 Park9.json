@@ -1,0 +1,46 @@
+{
+  "type": "machine",
+  "name": "Creality Ender-3 S1 Pro 0.4 nozzle - Orange Pi Klipper D11 Park9",
+  "from": "User",
+  "version": "2.5.4.0",
+  "is_custom_defined": "1",
+  "inherits": "",
+  "instantiation": "true",
+  "printer_settings_id": "Creality Ender-3 S1 Pro 0.4 nozzle - Orange Pi Klipper D11 Park9",
+  "disable_m73": "1",
+  "support_multi_bed_types": "1",
+  "curr_bed_type": "Textured PEI Plate",
+  "printer_model": "Creality Ender-3 S1 Pro",
+  "printer_variant": "0.4",
+  "printable_area": [
+    "5x5",
+    "225x5",
+    "225x225",
+    "5x225"
+  ],
+  "printable_height": "270",
+  "nozzle_diameter": [
+    "0.4"
+  ],
+  "gcode_flavor": "klipper",
+  "use_relative_e_distances": "1",
+  "machine_start_gcode": "START_PRINT MATERIAL={filament_type[0]} BED={bed_temperature_initial_layer_single} NOZZLE={first_layer_temperature[0]} PLATE={if curr_bed_type==\"Textured PEI Plate\"}PEI_A{else}INVALID{endif} AREA={first_layer_print_min[0]},{first_layer_print_min[1]},{first_layer_print_max[0]},{first_layer_print_max[1]} MESH=ASK",
+  "machine_end_gcode": "END_PRINT HEIGHT={max_layer_z}",
+  "machine_pause_gcode": "PAUSE",
+  "change_filament_gcode": "M600",
+  "retraction_length": [
+    "0.8"
+  ],
+  "retraction_speed": [
+    "30"
+  ],
+  "z_hop": [
+    "0"
+  ],
+  "before_layer_change_gcode": "G92 E0",
+  "layer_change_gcode": "",
+  "machine_max_acceleration_extruding": [
+    "500",
+    "500"
+  ]
+}

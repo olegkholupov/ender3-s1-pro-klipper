@@ -1,0 +1,66 @@
+{
+  "type": "filament",
+  "name": "Black ABS 240-100 Pinecil D11",
+  "from": "User",
+  "version": "2.5.4.0",
+  "is_custom_defined": "1",
+  "inherits": "",
+  "instantiation": "true",
+  "filament_settings_id": [
+    "Black ABS 240-100 Pinecil D11"
+  ],
+  "filament_density": [
+    "1.04"
+  ],
+  "filament_type": [
+    "ABS"
+  ],
+  "filament_diameter": [
+    "1.75"
+  ],
+  "nozzle_temperature_initial_layer": [
+    "240"
+  ],
+  "nozzle_temperature": [
+    "240"
+  ],
+  "filament_max_volumetric_speed": [
+    "8"
+  ],
+  "filament_flow_ratio": [
+    "1"
+  ],
+  "filament_start_gcode": [
+    ""
+  ],
+  "filament_end_gcode": [
+    ""
+  ],
+  "fan_min_speed": [
+    "0"
+  ],
+  "fan_max_speed": [
+    "0"
+  ],
+  "textured_plate_temp": [
+    "100"
+  ],
+  "textured_plate_temp_initial_layer": [
+    "100"
+  ],
+  "filament_colour": [
+    "#101010"
+  ],
+  "enable_pressure_advance": [
+    "0"
+  ],
+  "overhang_fan_speed": [
+    "0"
+  ],
+  "internal_bridge_fan_speed": [
+    "0"
+  ],
+  "compatible_printers": [
+    "Creality Ender-3 S1 Pro 0.4 nozzle - Orange Pi Klipper D11 ABS_100_11"
+  ]
+}

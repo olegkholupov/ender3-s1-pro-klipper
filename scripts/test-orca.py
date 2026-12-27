@@ -20,7 +20,7 @@ class Integration(unittest.TestCase):
 
     def test_rejections(self):
         for command in ["G28", "G29", "M109 S240", "M140 S105", "M82",
-                        "BED_MESH_CLEAR", "G1 X125 E1", "START_PRINT", "END_PRINT"]:
+                        "BED_MESH_CLEAR", "G1 X128 E1", "START_PRINT", "END_PRINT"]:
             with self.subTest(command=command), self.assertRaises(ValueError):
                 export.validate(raw[:10]+[command]+raw[10:])
         self.assertRaises(ValueError, export.validate, ["M104 S240"]+raw)
@@ -43,17 +43,17 @@ class Integration(unittest.TestCase):
         p.dispatch.register_command("M140",bed)
         args = lines[0][len("START_PRINT"):]
         p.run("MESH_SELECT JOB=s1_test.gcode"+args)
-        button = next(x for x in p.messages if " USE=ABS_100|" in x)
+        button = next(x for x in p.messages if " USE=ABS_100_11|" in x)
         p.run(button.split("|")[1])
         fixture.start(args, "s1_test.gcode")
-        self.assertEqual(fixture.mesh["profile_name"],"ABS_100")
+        self.assertEqual(fixture.mesh["profile_name"],"ABS_100_11")
         self.assertEqual(p.heat_requests,[240])
         count = len(p.moves)
         for cmd in lines[1:-1]:
             p.run(cmd)
         self.assertFalse(p.motion.get_status(0)["absolute_extrude"])
         path = [pos for pos,speed in p.moves[count:]]
-        self.assertTrue(all(98 <= pos[0] <= 122 and 98 <= pos[1] <= 122
+        self.assertTrue(all(103 <= pos[0] <= 127 and 103 <= pos[1] <= 127
                             for pos in path if pos[2] <= .4))
         self.assertEqual({pos[2] for pos in path if pos[2] <= .4},{.2,.4})
         p.run(lines[-1])

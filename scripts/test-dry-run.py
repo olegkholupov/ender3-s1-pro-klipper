@@ -33,7 +33,7 @@ class Tests(unittest.TestCase):
         p.state["extruder"].update(target=0,temperature=25,can_extrude=False)
         p.state["heater_bed"].update(target=0,temperature=24)
         p.state["bed_mesh"]["profile_name"] = ""
-        p.run("G90\nG1 X145 Y155 Z10")
+        p.run("G90\nG1 X146 Y156 Z10")
         p.moves.clear()
         p.dispatch.mutex.test = lambda: False
         p.objects["aio_executor"] = SimpleNamespace(allocate_executor=lambda name: None)
@@ -67,8 +67,8 @@ class Tests(unittest.TestCase):
         p.run("RESUME")
         self.assertIsNone(p.pause["dry_e"])
         self.assertEqual([x[:3] for x,v in p.moves], [
-            (145,155,20),(110,110,20),(110,110,30),(10,210,30),
-            (110,110,30),(110,110,20)])
+            (146,156,20),(115,115,20),(115,115,30),(10,210,30),
+            (115,115,30),(115,115,20)])
         self.sd.work_handler(0)
         self.assertTrue(p.native.is_paused)
         self.assertEqual(p.pause["park"],[10,210,30])

@@ -36,7 +36,7 @@ class FakePrinter:
             'print_stats': dict(state='printing'),
             'virtual_sdcard': dict(file_path="/gcodes/тест #1; O'Neil.gcode", is_active=True),
             'bed_mesh': dict(profile_name='ABS_100'),
-            'fan': dict(speed=0.4), SENSOR: dict(enabled=True, filament_detected=True),
+            'heater_fan my_nozzle_fan': dict(speed=1.), 'fan': dict(speed=0.4), SENSOR: dict(enabled=True, filament_detected=True),
             'extruder': dict(target=240., temperature=240., can_extrude=True),
             'heater_bed': dict(target=100., temperature=100.),
             'idle_timeout': dict(state='Printing')

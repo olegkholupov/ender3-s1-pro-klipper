@@ -145,7 +145,7 @@ class Dialogs(unittest.TestCase):
         mesh.update(profiles={}, profile_name="")
         p.run("MESH_DIALOG")
         self.assertEqual(len(self.ui()["commands"]), 3)
-        mesh["profiles"]["ABS_100"] = {}
+        mesh["profiles"]["ABS_100_11"] = {}
         p.run("MESH_DIALOG MATERIAL=PLA BED=60")
         self.assertEqual(len(self.ui()["commands"]), 3)
         p.run("MESH_DIALOG")

@@ -12,15 +12,15 @@ import subprocess
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "orca"
+OUT = ROOT / "orca" / "d11"
 EXE = Path(os.environ["ProgramFiles"]) / "OrcaSlicer/orca-slicer.exe"
-NAME = "Creality Ender-3 S1 Pro 0.4 nozzle - Orange Pi Klipper"
+NAME = "Creality Ender-3 S1 Pro 0.4 nozzle - Orange Pi Klipper D11"
 START = ("START_PRINT MATERIAL={filament_type[0]} BED={bed_temperature_initial_layer_single} "
          "NOZZLE={first_layer_temperature[0]} PLATE={if curr_bed_type==\"Textured PEI Plate\"}PEI_A{else}INVALID{endif} "
          "AREA={first_layer_print_min[0]},{first_layer_print_min[1]},"
          "{first_layer_print_max[0]},{first_layer_print_max[1]} MESH=ASK")
 machine = dict(disable_m73="1", support_multi_bed_types="1", curr_bed_type="Textured PEI Plate", printer_model="Creality Ender-3 S1 Pro", printer_variant="0.4",
-               printable_area=["0x0","220x0","220x220","0x220"], printable_height="270",
+               printable_area=["5x5","225x5","225x225","5x225"], printable_height="270",
                nozzle_diameter=["0.4"], gcode_flavor="klipper", use_relative_e_distances="1",
                machine_start_gcode=START, machine_end_gcode="END_PRINT",
                machine_pause_gcode="PAUSE", change_filament_gcode="M600",
@@ -71,7 +71,7 @@ def coupon(path):
 def validate(commands):
     """Strict contract for this specific two-layer coupon only."""
     first = ("START_PRINT MATERIAL=ABS BED=100 NOZZLE=240 PLATE=PEI_A "
-             "AREA=98,98,122,122 MESH=ASK")
+             "AREA=103,103,127,127 MESH=ASK")
     if commands[:4] != [first, "G90", "G21", "M83"] or commands[-1:] != ["END_PRINT"]:
         raise ValueError("Check first-layer contract or terminator")
     layers = set()
@@ -90,7 +90,7 @@ def validate(commands):
             if len(a) != len(words) or not (0 < a.get("F",1) <= 6000 and abs(a.get("E",0)) <= 2):
                 raise ValueError(cmd)
             x,y,z = a.get("X",x), a.get("Y",y), a.get("Z",z)
-            if any(v is not None and not 98 <= v <= 122 for v in (x,y)):
+            if any(v is not None and not 103 <= v <= 127 for v in (x,y)):
                 raise ValueError(cmd)
             if z is not None and z not in (0.2,0.4):
                 raise ValueError(cmd)
@@ -123,8 +123,8 @@ if __name__ == "__main__":
         sys.exit(0)
     OUT.mkdir(exist_ok=True)
     m = profile("machine",NAME,machine)
-    p = profile("process","0.20mm S1 Klipper Test",process)
-    f = profile("filament","ABS 240-100 S1 Klipper Test",filament)
+    p = profile("process","0.20mm S1 Klipper D11 Test",process)
+    f = profile("filament","ABS 240-100 S1 Klipper D11 Test",filament)
     coupon(OUT/"coupon.stl")
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
